@@ -1,5 +1,6 @@
 import {configureStore} from '@reduxjs/toolkit';
-import {reservationReducer} from "./reservationReducer"
+import {reservationReducer} from "./reservationReducer";
+import {locauxReducer} from "./locauxReducer"
 
 export async function creerStore(){
     const reponse = await fetch("reservations.json").then(
@@ -17,7 +18,7 @@ export async function creerStore(){
     if(!Array.isArray(reservations)) return null;
 
     return configureStore({
-        reducer : {reservations : reservationReducer},
+        reducer : {reservations : reservationReducer, locaux : locauxReducer},
         preloadedState : {reservations}
     });
 
